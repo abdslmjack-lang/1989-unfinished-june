@@ -56,16 +56,36 @@ function drawStatue(){let x=1810-camera;if(x<-180||x>W+180)return;
 }
 function drawGround(){rect(0,ground,W,H-ground,'#635e55');rect(0,ground,W,10,'#9c927e');for(let x=-((camera|0)%64);x<W;x+=64){rect(x,ground+18,2,82,'#777064');rect(x+28,ground+50,20,2,'#777064')}}
 // pixel crowd in distant depth
-function drawCrowd(){if(aftermath){for(let i=0;i<7;i++){let sx=(i*157-camera*.22)%W;if(sx<0)sx+=W;let y=ground-24-(i%3)*8;rect(sx,y,10,23,"#343b3d");rect(sx+1,y-8,8,9,"#897d70");}return}// dense multi-depth crowd filling the avenue and square
+function drawCrowd(){
+ if(aftermath){
+  for(let i=0;i<7;i++){let sx=(i*157-camera*.22)%W;if(sx<0)sx+=W;let y=ground-24-(i%3)*8;rect(sx,y,10,23,"#343b3d");rect(sx+1,y-8,8,9,"#897d70");}
+  return;
+ }
+ // Three depth layers of individually varied student sprites create a packed square.
  const coats=['#b4a18a','#8f9b9a','#b9b2a0','#657b83','#9d8177','#c2b58f','#778b85','#a9aeb0'];
- for(let layer=0;layer<3;layer++){let step=[19,27,39][layer],base=[ground-42,ground-90,ground-137][layer],scale=[1,.78,.58][layer];
-  for(let i=0;i<Math.ceil(worldW/step);i++){let wx=i*step+(layer*31)+(i%5)*3,sx=wx-camera*(layer===0?1:layer===1?.72:.48);if(sx< -24||sx>W+24)continue;
-   let y=base+(i%7)*4,hh=28*scale,ww=13*scale;rect(sx,y,ww,hh,coats[(i*7+layer*3)%coats.length]);rect(sx+1,y-9*scale,ww-2,10*scale,['#d0b49b','#b99b83','#c5b69e'][i%3]);rect(sx+2,y+hh-3,4*scale,7*scale,'#30383a');rect(sx+ww-5*scale,y+hh-3,4*scale,7*scale,'#30383a');
-   if(i%17===0){rect(sx+ww/2,y-37*scale,2,30*scale,'#d2c4a2');rect(sx+ww/2+2,y-36*scale,20*scale,11*scale,['#b34e43','#d2c2a1','#8b9c9c'][i%3])}
+ for(let layer=0;layer<3;layer++){
+  const step=[19,27,39][layer],base=[ground-43,ground-91,ground-139][layer],scale=[.62,.48,.34][layer];
+  for(let i=0;i<Math.ceil(worldW/step);i++){
+   const wx=i*step+(layer*31)+(i%5)*3,sx=wx-camera*(layer===0?1:layer===1?.72:.48);
+   if(sx< -28||sx>W+28)continue;
+   const y=base+(i%7)*4,idx=(i*5+layer*3)%8,cellX=(idx%4)*32,cellY=Math.floor(idx/4)*48;
+   if(charImg.complete&&charImg.naturalWidth){
+    g.drawImage(charImg,cellX,cellY,32,48,Math.round(sx-16*scale),Math.round(y-5*scale),Math.max(8,Math.round(32*scale)),Math.max(12,Math.round(48*scale)));
+   }else{
+    const ww=13*scale,hh=28*scale;
+    rect(sx,y,ww,hh,coats[idx]);rect(sx+1,y-9*scale,ww-2,10*scale,['#d0b49b','#b99b83','#c5b69e'][idx%3]);
+    rect(sx+2,y+hh-3,4*scale,7*scale,'#30383a');rect(sx+ww-5*scale,y+hh-3,4*scale,7*scale,'#30383a');
+   }
+   // Occasional hand-held placards, kept small in the distance.
+   if(i%29===0&&layer<2){const poleH=19*scale;rect(sx+5*scale,y-poleH,2*scale,poleH,'#c7b894');rect(sx+7*scale,y-poleH,16*scale,8*scale,['#b34e43','#d2c2a1','#8b9c9c'][idx%3]);}
   }
  }
- // nearer foreground clusters create depth and a sense of a packed square
- for(let i=0;i<24;i++){let sx=(i*43+((frame*0.15)|0))%W,y=ground-18-(i%4)*5;rect(sx,y,14,25,coats[i%coats.length]);rect(sx+2,y-9,10,10,'#c9aa91');}
+ // Foreground shoulders and heads add depth without obscuring the playable characters.
+ for(let i=0;i<20;i++){
+  const sx=(i*47+((frame*.12)|0))%W,y=ground-19-(i%4)*5,idx=(i*3)%8;
+  if(charImg.complete&&charImg.naturalWidth){g.drawImage(charImg,(idx%4)*32,Math.floor(idx/4)*48,32,48,Math.round(sx),Math.round(y-25),22,31);}
+  else{rect(sx,y,14,25,coats[idx]);rect(sx+2,y-9,10,10,'#c9aa91');}
+ }
 }
 function drawPerson(p){let x=p.x-camera;if(x< -55||x>W+55)return;
  const idx=people.indexOf(p),sx=(idx%4)*32,sy=Math.floor((idx%8)/4)*48;
