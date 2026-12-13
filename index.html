@@ -41,12 +41,18 @@ function drawGate(){let x=2200-camera;if(x<-420||x>W+360)return;
  rect(x-20,282,380,145,'#a94e3d');rect(x+12,250,336,42,'#d1b88b');rect(x+32,222,296,30,'#9b4938');rect(x+48,208,264,12,'#d9c18e');rect(x+68,183,224,27,'#a34c3b');rect(x+86,174,188,9,'#d7bf8d');rect(x+145,154,70,20,'#b34e3b');rect(x+158,138,44,16,'#dfc58e');
  for(let i=0;i<7;i++){rect(x+34+i*48,294,26,106,'#e4d2aa');rect(x+40+i*48,300,14,92,'#564c42')}
  rect(x+157,300,64,60,'#57453b');rect(x+165,306,48,44,'#c3a77c');rect(x+110,265,158,14,'#e1c991');
+ // stone foundation and broad entrance steps; the wall meets the plaza
+ rect(x-32,ground-17,406,17,'#766c5c');rect(x-22,ground-11,386,11,'#b8aa8d');
+ rect(x+96,ground-28,190,11,'#8c806c');rect(x+108,ground-22,166,11,'#b5a789');
  // flagpoles
  rect(x+8,145,3,120,'#d5c49d');rect(x+11,149,40,23,'#b94c43');rect(x+335,150,3,118,'#d5c49d');rect(x+338,154,38,22,'#b94c43');
 }
 function drawStatue(){let x=1810-camera;if(x<-180||x>W+180)return;
- // Goddess of Democracy-inspired student-built statue and high plinth
- rect(x-58,ground-56,116,20,'#b9ad91');rect(x-46,ground-86,92,30,'#a99d83');rect(x-34,ground-103,68,17,'#c6b99b');
+ // Goddess of Democracy-inspired statue on a stepped pedestal that rests directly on the plaza
+ rect(x-112,ground-5,224,5,'#373a38');rect(x-96,ground-34,192,29,'#817866');
+ rect(x-82,ground-39,164,6,'#c1b497');rect(x-69,ground-68,138,29,'#9b9079');
+ rect(x-55,ground-73,110,6,'#cfc2a2');rect(x-43,ground-105,86,32,'#b9ad91');
+ rect(x-36,ground-109,72,6,'#d0c3a5');
  // robe and upright arm
  rect(x-13,ground-178,27,72,'#d6cbb0');rect(x-22,ground-160,45,45,'#ded4bb');rect(x-19,ground-194,38,20,'#e5dac2');rect(x-12,ground-209,24,18,'#d8cbb1');
  rect(x+12,ground-187,9,52,'#d8cbb1');rect(x+13,ground-226,8,43,'#d8cbb1');rect(x+8,ground-239,18,17,'#e5dac2');
