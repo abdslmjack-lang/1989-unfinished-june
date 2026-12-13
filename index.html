@@ -75,6 +75,7 @@ function drawPerson(p){let x=p.x-camera;if(x< -55||x>W+55)return;
 function drawPlayer(){let x=player.x-camera,y=player.y,step=Math.abs(player.vx)>0?Math.sin(frame*.28)*2:0;
  if(charImg.complete&&charImg.naturalWidth){let sx=0,sy=0;g.drawImage(charImg,sx,sy,32,48,Math.round(x-16+step),Math.round(y-4),32,48);}
  else{rect(x-9,y+13,18,24,'#d9d8cb');rect(x-7,y+3,14,13,'#d3b394');rect(x-9,y,18,6,'#30363b');rect(x-7,y+36,6,6,'#303b43');rect(x+2,y+36,6,6,'#303b43');}
+}
 function drawAftermath(){
  // Non-graphic historical aftermath: subdued light, abandoned belongings and a quiet, largely emptied plaza.
  rect(0,0,W,H,'#10182055');let haze=g.createLinearGradient(0,250,0,ground);haze.addColorStop(0,'#6b625a22');haze.addColorStop(1,'#171b20aa');g.fillStyle=haze;g.fillRect(0,245,W,ground-245);
