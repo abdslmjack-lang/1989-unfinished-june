@@ -74,9 +74,9 @@ function drawCrowd(){
   for(let i=0;i<Math.ceil(worldW/step);i++){
    const wx=i*step+(layer*31)+(i%5)*3,sx=wx-camera*(layer===0?1:layer===1?.72:.48);
    if(sx< -28||sx>W+28)continue;
-   const y=base+(i%7)*4,idx=(i*5+layer*3)%8,cellX=(idx%4)*32,cellY=Math.floor(idx/4)*48;
+   const y=base+(i%7)*4,idx=(i*5+layer*3)%8,walkFrame=(Math.floor(frame/8)+i+layer*2)%4;
    if(charImg.complete&&charImg.naturalWidth){
-    g.drawImage(charImg,cellX,cellY,48,72,Math.round(sx-24*scale),Math.round(y-5*scale),Math.max(8,Math.round(48*scale)),Math.max(12,Math.round(72*scale)));
+    g.drawImage(charImg,walkFrame*48,0,48,72,Math.round(sx-24*scale),Math.round(y-5*scale),Math.max(8,Math.round(48*scale)),Math.max(12,Math.round(72*scale)));
    }else{
     const ww=13*scale,hh=28*scale;
     rect(sx,y,ww,hh,coats[idx]);rect(sx+1,y-9*scale,ww-2,10*scale,['#d0b49b','#b99b83','#c5b69e'][idx%3]);
@@ -89,18 +89,20 @@ function drawCrowd(){
  // Foreground shoulders and heads add depth without obscuring the playable characters.
  for(let i=0;i<20;i++){
   const sx=(i*47+((frame*.12)|0))%W,y=ground-19-(i%4)*5,idx=(i*3)%8;
-  if(charImg.complete&&charImg.naturalWidth){g.drawImage(charImg,(idx%4)*48,Math.floor(idx/4)*72,48,72,Math.round(sx),Math.round(y-25),22,31);}
+  if(charImg.complete&&charImg.naturalWidth){const pose=(Math.floor(frame/8)+i)%4;g.drawImage(charImg,pose*48,0,48,72,Math.round(sx),Math.round(y-25),22,31);}
   else{rect(sx,y,14,25,coats[idx]);rect(sx+2,y-9,10,10,'#c9aa91');}
  }
 }
 function drawPerson(p){let x=p.x-camera;if(x< -55||x>W+55)return;
- const idx=people.indexOf(p),cell=4+(idx%4),sx=(cell%4)*48,sy=Math.floor(cell/4)*72;
- if(charImg.complete&&charImg.naturalWidth){g.drawImage(charImg,sx,sy,48,72,Math.round(x-18),ground-65,36,54);}
- else{rect(x-9,ground-38,19,23,p.color);rect(x-7,ground-48,15,13,'#d7b99d');rect(x-8,ground-51,16,6,'#343a3d');rect(x-9,ground-31,5,18,'#d0b89b');rect(x+4,ground-31,5,18,'#d0b89b');rect(x-7,ground-15,6,15,'#303a43');rect(x+2,ground-15,6,15,'#303a43');}
- if(Math.abs(player.x-p.x)<115){rect(x-39,ground-78,78,18,'#18222c');g.fillStyle='#f1dfb8';g.font='11px monospace';g.textAlign='center';g.fillText(p.name,x,ground-65);g.textAlign='left';}}
+ const idx=people.indexOf(p),cell=idx%4,sx=cell*48,sy=72,idle=Math.sin(frame*.075+idx*1.7)*1.15;
+ if(charImg.complete&&charImg.naturalWidth){g.drawImage(charImg,sx,sy,48,72,Math.round(x-18),Math.round(ground-65+idle),36,54);}
+ else{rect(x-9,ground-38+idle,19,23,p.color);rect(x-7,ground-48+idle,15,13,'#d7b99d');rect(x-8,ground-51+idle,16,6,'#343a3d');rect(x-9,ground-31+idle,5,18,'#d0b89b');rect(x+4,ground-31+idle,5,18,'#d0b89b');rect(x-7,ground-15+idle,6,15,'#303a43');rect(x+2,ground-15+idle,6,15,'#303a43');}
+ if(Math.abs(player.x-p.x)<115){rect(x-39,ground-78+idle,78,18,'#18222c');g.fillStyle='#f1dfb8';g.font='11px monospace';g.textAlign='center';g.fillText(p.name,x,ground-65+idle);g.textAlign='left';}}
 function drawPlayer(){let x=player.x-camera,y=player.y,step=Math.abs(player.vx)>0?Math.sin(frame*.28)*2:0;
+ g.save();if(player.face<0){g.translate(2*x,0);g.scale(-1,1);}
  if(charImg.complete&&charImg.naturalWidth){const pose=Math.abs(player.vx)>0.1?Math.floor(frame/6)%4:0;g.drawImage(charImg,pose*48,0,48,72,Math.round(x-18+step),Math.round(y-10),36,54);}
  else{rect(x-9,y+13,18,24,'#d9d8cb');rect(x-7,y+3,14,13,'#d3b394');rect(x-9,y,18,6,'#30363b');rect(x-7,y+36,6,6,'#303b43');rect(x+2,y+36,6,6,'#303b43');}
+ g.restore();
 }
 function drawAftermath(){
  // Non-graphic historical aftermath: subdued light, abandoned belongings and a quiet, largely emptied plaza.
