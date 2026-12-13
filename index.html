@@ -8,7 +8,7 @@
 <div class="gamebox"><canvas id="game" width="960" height="540" aria-label="1989年北京像素风横版探索游戏"></canvas>
 <section id="dialog" class="dialog hidden"><button id="close" class="close">离开对话 ×</button><div class="eyebrow" id="speakerRole">与你交谈</div><h2 id="speaker">学生</h2><p id="line"></p><div class="choices" id="choices"></div></section>
 </div>
-<div class="hud"><span>地点：<b id="place">广场外围街道</b></span><span>已交谈：<b id="count">0 / 8</b></span><span id="nearby">附近：自由探索</span></div>
+<div class="hud"><span>地点：<b id="place">广场外围街道</b></span><span>已交谈：<b id="count">0 / 9</b></span><span id="nearby">附近：自由探索</span></div>
 <div class="below"><span class="hint">键盘：A / D 移动 · W / ↑ / 空格跳跃 · E 交谈 · Esc 退出对话</span><span class="hint" id="message">向前走走，看看这座城市。</span></div>
 <div class="touch"><div class="cluster"><button data-key="left">←</button><button data-key="right">→</button></div><div class="cluster"><button data-key="jump">↑ 跳跃</button><button class="act" data-key="talk">交谈</button></div></div>
 <div class="note">作品说明：这是以1989年春季社会背景为灵感的虚构互动作品。地图为艺术化重构，角色与个人对白均为虚构，不代表任何真实人物的原话。作品尝试呈现当时公共讨论中的多种声音，不包含战斗或暴力玩法。</div>
@@ -27,27 +27,59 @@ const people=[
 {x:1740,name:'老许',role:'出租车司机',color:'#c6a4cf',place:'长街边',lines:['我每天开车经过这里。有人支持，有人不理解，也有人只是担心交通和生计。每个人都有自己的难处。','别把城市里的人想成一种声音。沉默的人也有他们的理由。'],opts:['市民怎么看这场运动？','谢谢你分享你的观察。']},
 {x:2110,name:'周记者',role:'报社记者',color:'#d4a17c',place:'采访点',lines:['记录一件正在发生的事，首先要分清事实、传闻和判断。消息越混乱，越需要核实。','我希望每个人都能接触多种信息，也能安全地表达自己的观点。'],opts:['记者最重要的责任是什么？','怎样判断消息真假？']},
 {x:2520,name:'小麦',role:'医护志愿者',color:'#8eb8b3',place:'休息点',lines:['大家会累，会争论，也会需要帮助。我们准备了水和简单的急救用品，希望任何人都能得到照顾。','请记得休息，别让情绪替你做决定。人与人的安全，比争论输赢更重要。'],opts:['你为什么留下来？','怎样照顾身边的人？']},
-{x:2910,name:'赵同学',role:'学生代表',color:'#d5c38b',place:'广场东侧',lines:['我们来自不同学校，诉求也不完全一样。有人希望对话，有人希望改革，有人希望先把事实说清楚。','历史不是一张简单的答题卡。理解它，需要听见具体的人，也需要面对后来发生的一切。'],opts:['你希望后人记住什么？','我想再听听其他人的故事。']}
+{x:2910,name:'赵同学',role:'学生代表',color:'#d5c38b',place:'广场东侧',lines:['我们来自不同学校，诉求也不完全一样。有人希望对话，有人希望改革，有人希望先把事实说清楚。','历史不是一张简单的答题卡。理解它，需要听见具体的人，也需要面对后来发生的一切。'],opts:['你希望后人记住什么？','我想再听听其他人的故事。']},
+{x:2380,name:'王丹',role:'学生领袖（历史人物）',color:'#b7c4c8',place:'民主女神像附近',lines:['我是王丹。那段时间，许多学生走到广场上，希望社会能够听见他们的声音。参与者的想法并不完全相同，运动内部也有争论。','有人希望通过对话推动改变，有人担忧局势失控。面对历史，我们既要理解当时人的理想，也要正视他们所处的复杂处境。','（历史情境演绎对白，并非王丹真实原话。）'],opts:['学生之间有哪些分歧？','你如何看待对话？','我想继续了解这段历史。']}
 ];
 const skyline=[{x:0,w:210,h:135,c:'#384958'},{x:220,w:145,h:180,c:'#405467'},{x:390,w:230,h:150,c:'#354b5c'},{x:650,w:160,h:205,c:'#405265'},{x:835,w:250,h:155,c:'#364b5d'},{x:1120,w:180,h:185,c:'#3c5265'},{x:1350,w:250,h:145,c:'#344858'},{x:1640,w:180,h:190,c:'#405469'},{x:1870,w:220,h:155,c:'#344858'},{x:2130,w:190,h:185,c:'#3d5264'},{x:2360,w:230,h:150,c:'#344858'},{x:2630,w:170,h:195,c:'#405469'},{x:2840,w:260,h:145,c:'#354a5b'}];
 function rect(x,y,w,h,color){g.fillStyle=color;g.fillRect(Math.round(x),Math.round(y),w,h)}
 function drawSky(){let grad=g.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#26394b');grad.addColorStop(.72,'#71808a');grad.addColorStop(1,'#b4a38c');g.fillStyle=grad;g.fillRect(0,0,W,H);
 rect(0,280,W,120,'#687b7b');for(let b of skyline){let x=b.x-camera*.28;if(x<-280||x>W+50)continue;rect(x,300-b.h,b.w,b.h,b.c);for(let wx=12;wx<b.w-10;wx+=25)for(let wy=18;wy<b.h-12;wy+=27)rect(x+wx,300-b.h+wy,7,9,'#a7a18b66')}
 rect(0,390,W,55,'#827b6d');}
-function drawGate(){let x=2240-camera;if(x<-400||x>W+300)return;
-// iconic distant Tiananmen-inspired silhouette
-rect(x,260,330,150,'#b5a27d');rect(x+20,235,290,28,'#9c6d55');rect(x+40,210,250,30,'#a98c68');rect(x+150,184,34,28,'#8d654d');rect(x+75,270,180,90,'#6e5948');for(let i=0;i<5;i++)rect(x+90+i*32,285,13,65,'#c9b68e');rect(x+142,267,50,24,'#d7c38d');rect(x+135,300,64,52,'#5d4d40');}
+function drawGate(){let x=2200-camera;if(x<-420||x>W+360)return;
+ // recognizable Tiananmen gate, layered roof, red wall and portrait panel
+ rect(x-20,282,380,145,'#a94e3d');rect(x+12,250,336,42,'#d1b88b');rect(x+32,222,296,30,'#9b4938');rect(x+48,208,264,12,'#d9c18e');rect(x+68,183,224,27,'#a34c3b');rect(x+86,174,188,9,'#d7bf8d');rect(x+145,154,70,20,'#b34e3b');rect(x+158,138,44,16,'#dfc58e');
+ for(let i=0;i<7;i++){rect(x+34+i*48,294,26,106,'#e4d2aa');rect(x+40+i*48,300,14,92,'#564c42')}
+ rect(x+157,300,64,60,'#57453b');rect(x+165,306,48,44,'#c3a77c');rect(x+110,265,158,14,'#e1c991');
+ // flagpoles
+ rect(x+8,145,3,120,'#d5c49d');rect(x+11,149,40,23,'#b94c43');rect(x+335,150,3,118,'#d5c49d');rect(x+338,154,38,22,'#b94c43');
+}
+function drawStatue(){let x=1810-camera;if(x<-180||x>W+180)return;
+ // Goddess of Democracy-inspired student-built statue and high plinth
+ rect(x-58,ground-56,116,20,'#b9ad91');rect(x-46,ground-86,92,30,'#a99d83');rect(x-34,ground-103,68,17,'#c6b99b');
+ // robe and upright arm
+ rect(x-13,ground-178,27,72,'#d6cbb0');rect(x-22,ground-160,45,45,'#ded4bb');rect(x-19,ground-194,38,20,'#e5dac2');rect(x-12,ground-209,24,18,'#d8cbb1');
+ rect(x+12,ground-187,9,52,'#d8cbb1');rect(x+13,ground-226,8,43,'#d8cbb1');rect(x+8,ground-239,18,17,'#e5dac2');
+ rect(x-25,ground-132,15,35,'#c9bea6');rect(x+11,ground-132,15,35,'#c9bea6');
+ rect(x-65,ground-245,130,3,'#bba987');
+ g.fillStyle='#e6dcc5';g.font='12px monospace';g.textAlign='center';g.fillText('民主女神像',x,ground-260);g.textAlign='left';
+}
 function drawGround(){rect(0,ground,W,H-ground,'#635e55');rect(0,ground,W,10,'#9c927e');for(let x=-((camera|0)%64);x<W;x+=64){rect(x,ground+18,2,82,'#777064');rect(x+28,ground+50,20,2,'#777064')}}
 // pixel crowd in distant depth
-function drawCrowd(){for(let i=0;i<75;i++){let wx=(i*47+130)%worldW, sx=wx-camera;if(sx< -20||sx>W+20)continue;let y=ground-35-(i%4)*7;rect(sx,y,9,14,['#b78e78','#9caeb0','#c6b28b','#8196a0'][i%4]);rect(sx+1,y-6,7,7,'#d0b49b');if(i%9===0)rect(sx-3,y-24,16,3,'#d7c18e')}}
-function drawPerson(p){let x=p.x-camera;if(x< -40||x>W+40)return;rect(x-7,ground-37,16,30,p.color);rect(x-6,ground-47,14,13,'#d6b89b');rect(x-7,ground-49,15,5,'#34383d');rect(x-6,ground-8,5,8,'#252c32');rect(x+2,ground-8,5,8,'#252c32');if(Math.abs(player.x-p.x)<105){rect(x-34,ground-75,68,17,'#18222c');g.fillStyle='#f1dfb8';g.font='11px monospace';g.textAlign='center';g.fillText(p.name,x,ground-63);g.textAlign='left';}}
-function drawPlayer(){let x=player.x-camera,y=player.y;rect(x-8,y+13,17,26,'#d8d9d2');rect(x-7,y+2,15,14,'#d3b394');rect(x-8,y,17,5,'#28333d');rect(x-7,y+38,6,5,'#202a32');rect(x+2,y+38,6,5,'#202a32');rect(x+ (player.face>0?5:-8),y+7,3,3,'#28343b');}
-function draw(){drawSky();drawGate();drawCrowd();drawGround();for(let p of platforms){let x=p.x-camera;if(x>-180&&x<W+180){rect(x,p.y,p.w,p.h,'#9a8b70');rect(x,p.y,p.w,5,'#c1b18b');for(let k=0;k<p.w;k+=24)rect(x+k,p.y+7,2,8,'#776c5a')}}people.forEach(drawPerson);drawPlayer();rect(18,18,220,30,'#111a24bb');g.fillStyle='#f2e5c8';g.font='13px monospace';g.fillText('1989  /  BEIJING  /  SPRING',30,38);
-let p=nearest();$('nearby').textContent=p?'附近：'+p.name+' · 按 E 交谈':'附近：自由探索';if(player.x<520)$('place').textContent='长街与街口';else if(player.x<1300)$('place').textContent='广场外围';else if(player.x<2200)$('place').textContent='天安门广场';else $('place').textContent='广场东侧';}
+function drawCrowd(){// dense multi-depth crowd filling the avenue and square
+ const coats=['#b4a18a','#8f9b9a','#b9b2a0','#657b83','#9d8177','#c2b58f','#778b85','#a9aeb0'];
+ for(let layer=0;layer<3;layer++){let step=[19,27,39][layer],base=[ground-42,ground-90,ground-137][layer],scale=[1,.78,.58][layer];
+  for(let i=0;i<Math.ceil(worldW/step);i++){let wx=i*step+(layer*31)+(i%5)*3,sx=wx-camera*(layer===0?1:layer===1?.72:.48);if(sx< -24||sx>W+24)continue;
+   let y=base+(i%7)*4,hh=28*scale,ww=13*scale;rect(sx,y,ww,hh,coats[(i*7+layer*3)%coats.length]);rect(sx+1,y-9*scale,ww-2,10*scale,['#d0b49b','#b99b83','#c5b69e'][i%3]);rect(sx+2,y+hh-3,4*scale,7*scale,'#30383a');rect(sx+ww-5*scale,y+hh-3,4*scale,7*scale,'#30383a');
+   if(i%17===0){rect(sx+ww/2,y-37*scale,2,30*scale,'#d2c4a2');rect(sx+ww/2+2,y-36*scale,20*scale,11*scale,['#b34e43','#d2c2a1','#8b9c9c'][i%3])}
+  }
+ }
+ // nearer foreground clusters create depth and a sense of a packed square
+ for(let i=0;i<24;i++){let sx=(i*43+((frame*0.15)|0))%W,y=ground-18-(i%4)*5;rect(sx,y,14,25,coats[i%coats.length]);rect(sx+2,y-9,10,10,'#c9aa91');}
+}
+function drawPerson(p){let x=p.x-camera;if(x< -55||x>W+55)return;
+ // more human pixel silhouettes: hair, face, jacket, collar, arms, trousers, shoes
+ rect(x-9,ground-38,19,23,p.color);rect(x-7,ground-48,15,13,'#d7b99d');rect(x-8,ground-51,16,6,'#343a3d');rect(x-9,ground-31,5,18,'#d0b89b');rect(x+4,ground-31,5,18,'#d0b89b');rect(x-7,ground-15,6,15,'#303a43');rect(x+2,ground-15,6,15,'#303a43');rect(x-8,ground-2,8,4,'#20282d');rect(x+2,ground-2,8,4,'#20282d');rect(x-2,ground-37,5,8,'#e3d8c4');
+ if(p.name==='王丹'){rect(x-10,ground-51,19,7,'#282f36');rect(x-6,ground-42,3,2,'#343b40');}
+ if(Math.abs(player.x-p.x)<115){rect(x-39,ground-78,78,18,'#18222c');g.fillStyle='#f1dfb8';g.font='11px monospace';g.textAlign='center';g.fillText(p.name,x,ground-65);g.textAlign='left';}}
+function drawPlayer(){let x=player.x-camera,y=player.y,step=Math.abs(player.vx)>0?Math.sin(frame*.28)*3:0;
+ // player wears a period-inspired pale student shirt, dark trousers and canvas shoes
+ rect(x-9,y+13,18,24,'#d9d8cb');rect(x-7,y+3,14,13,'#d3b394');rect(x-9,y,18,6,'#30363b');rect(x-6,y+17,4,5,'#b8b6a8');rect(x+2,y+17,4,5,'#b8b6a8');rect(x-10,y+22,4,11,'#d0bda0');rect(x+6,y+22,4,11,'#d0bda0');rect(x-7,y+36,6,6,'#303b43');rect(x+2,y+36,6,6,'#303b43');rect(x-8+step,y+41,8,3,'#20282d');rect(x+1-step,y+41,8,3,'#20282d');rect(x+(player.face>0?4:-7),y+8,3,3,'#28343b');}
+function draw(){drawSky();drawCrowd();drawGate();drawGround();drawStatue();for(let p of platforms){let x=p.x-camera;if(x>-180&&x<W+180){rect(x,p.y,p.w,p.h,'#9a8b70');rect(x,p.y,p.w,5,'#c1b18b');for(let k=0;k<p.w;k+=24)rect(x+k,p.y+7,2,8,'#776c5a')}}people.forEach(drawPerson);drawPlayer();rect(18,18,220,30,'#111a24bb');g.fillStyle='#f2e5c8';g.font='13px monospace';g.fillText('1989  /  BEIJING  /  SPRING',30,38);
+let p=nearest();$('nearby').textContent=p?'附近：'+p.name+' · 按 E 交谈':'附近：自由探索';if(player.x<520)$('place').textContent='长街与街口';else if(player.x<1300)$('place').textContent='广场外围';else if(player.x<2200)$('place').textContent='天安门广场 · 民主女神像';else $('place').textContent='天安门城楼前广场';}
 function nearest(){return people.filter(p=>Math.abs(p.x-player.x)<72).sort((a,b)=>Math.abs(a.x-player.x)-Math.abs(b.x-player.x))[0]||null}
 function openTalk(p){if(!p)return;dialogue={p,index:0};$('dialog').classList.remove('hidden');$('speaker').textContent=p.name+' · '+p.role;$('speakerRole').textContent='1989年春 · '+p.place;showLine(p.lines[0],p.opts)}
 function showLine(line,opts){$('line').textContent=line;let box=$('choices');box.innerHTML='';opts.forEach((o,i)=>{let b=document.createElement('button');b.textContent=o;b.onclick=()=>choose(i);box.appendChild(b)});}
-function choose(i){if(!dialogue)return;let p=dialogue.p;let answer=p.lines[Math.min(dialogue.index+1,p.lines.length-1)];if(dialogue.index===0){dialogue.index=1;showLine(answer,p.opts)}else{met.add(p.name);$('count').textContent=met.size+' / 8';$('message').textContent='你与'+p.name+'交谈过了。继续探索，听听其他人的声音。';closeTalk()}}
+function choose(i){if(!dialogue)return;let p=dialogue.p;let answer=p.lines[Math.min(dialogue.index+1,p.lines.length-1)];if(dialogue.index===0){dialogue.index=1;showLine(answer,p.opts)}else{met.add(p.name);$('count').textContent=met.size+' / 9';$('message').textContent='你与'+p.name+'交谈过了。继续探索，听听其他人的声音。';closeTalk()}}
 function closeTalk(){dialogue=null;$('dialog').classList.add('hidden')}
 function interact(){if(dialogue){choose(0);return}let p=nearest();if(p)openTalk(p);else $('message').textContent='再靠近一些，才能听清对方说话。'}
 function update(){if(dialogue)return;let dir=(keys.right||keys.d?1:0)-(keys.left||keys.a?1:0);player.vx=dir*3.2;if(dir)player.face=dir;if((keys.jump||keys.w||keys[' ']||keys.ArrowUp)&&player.onGround){player.vy=-10.7;player.onGround=false;keys.jump=false;keys.w=false;keys[' ']=false;keys.ArrowUp=false}player.vy+=.48;player.x+=player.vx;player.y+=player.vy;player.onGround=false;for(let p of platforms){if(player.x+10>p.x&&player.x-10<p.x+p.w&&player.y+player.h>=p.y&&player.y+player.h-player.vy<=p.y+8&&player.vy>=0){player.y=p.y-player.h;player.vy=0;player.onGround=true}}if(player.y+player.h>=ground){player.y=ground-player.h;player.vy=0;player.onGround=true}player.x=Math.max(12,Math.min(worldW-20,player.x));camera=Math.max(0,Math.min(worldW-W,player.x-W*.42));}
