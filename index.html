@@ -9,7 +9,7 @@
 <section id="dialog" class="dialog hidden"><button id="close" class="close">离开对话 ×</button><div class="eyebrow" id="speakerRole">与你交谈</div><h2 id="speaker">学生</h2><p id="line"></p><div class="choices" id="choices"></div></section>
 </div>
 <div class="hud"><span>地点：<b id="place">广场外围街道</b></span><span>已交谈：<b id="count">0 / 9</b></span><span id="nearby">附近：自由探索</span></div>
-<div class="below"><span class="hint">键盘：A / D 移动 · W / ↑ / 空格跳跃 · E 交谈 · Esc 退出对话</span><span class="hint" id="message">向前走走，看看这座城市。</span></div>
+<div class="below"><button id="aftermathBtn" class="chapter-btn">快进：六月四日 · 历史回望</button><span class="hint">键盘：A / D 移动 · W / ↑ / 空格跳跃 · E 交谈 · Esc 退出对话</span><span class="hint" id="message">向前走走，看看这座城市。</span></div>
 <div class="touch"><div class="cluster"><button data-key="left">←</button><button data-key="right">→</button></div><div class="cluster"><button data-key="jump">↑ 跳跃</button><button class="act" data-key="talk">交谈</button></div></div>
 <div class="note">作品说明：这是以1989年春季社会背景为灵感的虚构互动作品。地图为艺术化重构，角色与个人对白均为虚构，不代表任何真实人物的原话。作品尝试呈现当时公共讨论中的多种声音，不包含战斗或暴力玩法。</div>
 </main>
@@ -55,7 +55,7 @@ function drawStatue(){let x=1810-camera;if(x<-180||x>W+180)return;
 }
 function drawGround(){rect(0,ground,W,H-ground,'#635e55');rect(0,ground,W,10,'#9c927e');for(let x=-((camera|0)%64);x<W;x+=64){rect(x,ground+18,2,82,'#777064');rect(x+28,ground+50,20,2,'#777064')}}
 // pixel crowd in distant depth
-function drawCrowd(){// dense multi-depth crowd filling the avenue and square
+function drawCrowd(){if(aftermath){for(let i=0;i<7;i++){let sx=(i*157-camera*.22)%W;if(sx<0)sx+=W;let y=ground-24-(i%3)*8;rect(sx,y,10,23,"#343b3d");rect(sx+1,y-8,8,9,"#897d70");}return}// dense multi-depth crowd filling the avenue and square
  const coats=['#b4a18a','#8f9b9a','#b9b2a0','#657b83','#9d8177','#c2b58f','#778b85','#a9aeb0'];
  for(let layer=0;layer<3;layer++){let step=[19,27,39][layer],base=[ground-42,ground-90,ground-137][layer],scale=[1,.78,.58][layer];
   for(let i=0;i<Math.ceil(worldW/step);i++){let wx=i*step+(layer*31)+(i%5)*3,sx=wx-camera*(layer===0?1:layer===1?.72:.48);if(sx< -24||sx>W+24)continue;
