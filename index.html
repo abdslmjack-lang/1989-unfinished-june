@@ -1,51 +1,39 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101113">
-<title>1989：未完成的六月</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101216"><title>1989：六月之前</title>
 <style>
-:root{color-scheme:dark;--bg:#101113;--panel:#191b1f;--line:#34373d;--text:#eeeae2;--muted:#aaa69e;--accent:#d7bd8a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#292a2a 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.8 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-main{width:min(760px,calc(100% - 32px));margin:0 auto;padding:42px 0 72px}.eyebrow{color:var(--accent);letter-spacing:.18em;font-size:12px}.hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center}.hero h1{font-size:clamp(38px,8vw,66px);line-height:1.16;letter-spacing:.04em;margin:18px 0}.hero p,.muted{color:var(--muted)}.rule{height:1px;background:var(--line);margin:26px 0}.button{border:1px solid var(--accent);background:var(--accent);color:#171717;padding:11px 20px;border-radius:3px;font-size:15px;cursor:pointer;margin:8px 8px 0 0}.button.secondary{background:transparent;color:var(--text);border-color:var(--line)}.button:hover{filter:brightness(1.08)}.card{background:rgba(25,27,31,.88);border:1px solid var(--line);padding:clamp(20px,5vw,34px);border-radius:5px;margin:18px 0}.chapter{color:var(--accent);font-size:12px;letter-spacing:.14em}.scene-title{font-size:clamp(25px,5vw,36px);line-height:1.35;margin:8px 0 20px}.story{font-size:17px;white-space:pre-line}.choices{display:grid;gap:10px;margin-top:26px}.choice{text-align:left;padding:15px 17px;border:1px solid var(--line);border-radius:4px;background:#202227;color:var(--text);font:inherit;cursor:pointer}.choice:hover{border-color:var(--accent);background:#292a2b}.topline{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.progress{height:3px;background:#333;margin:10px 0 24px}.progress span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}.foot{font-size:12px;color:var(--muted);margin-top:38px}.archive h3{color:var(--accent);font-size:17px;margin-bottom:4px}.archive p{margin-top:4px}.hidden{display:none}.quote{font-family:Georgia,serif;font-size:23px;line-height:1.65;color:#e7d9bd}.endmark{font-size:12px;letter-spacing:.2em;color:var(--muted);margin-top:30px}
-</style>
-</head>
-<body><main>
-<section id="intro" class="hero">
-<div class="eyebrow">INTERACTIVE HISTORICAL FICTION · 1989</div>
-<h1>1989：<br>未完成的六月</h1>
-<p>北京，1989年春天。你将以一名虚构大学生的视角，走过几段关于悼念、表达、分歧、选择与记忆的日子。</p>
-<p class="muted">这不是改变历史的游戏，也不是对真实人物的扮演。人物、对话与个人经历均为虚构；历史背景尽量依据公开史料呈现。</p>
-<div class="rule"></div><button class="button" onclick="start()">进入故事</button><button class="button secondary" onclick="showArchive()">阅读历史说明</button>
-</section>
-<section id="game" class="hidden">
-<div class="topline"><span id="chapterLabel">第一章</span><span id="count">1 / 6</span></div><div class="progress"><span id="bar"></span></div>
-<article class="card"><div class="chapter" id="date"></div><h2 class="scene-title" id="title"></h2><div class="story" id="story"></div><div class="choices" id="choices"></div></article>
-<div class="foot">虚构叙事 · 你的选择影响叙述视角与结尾，不改变真实历史。</div>
-</section>
-<section id="ending" class="hidden card"><div class="eyebrow">多年以后</div><h2 class="scene-title">记忆没有替我们回答一切</h2><p id="endingText" class="story"></p><div class="quote">“记住一个时代，不只是记住它发生了什么，也要记住普通人如何生活、如何犹豫、如何彼此照看。”</div><div class="rule"></div><button class="button" onclick="restart()">重新体验</button><button class="button secondary" onclick="showArchive()">查看历史说明</button><div class="endmark">1989 — MEMORY — 1989</div></section>
-<section id="archive" class="hidden card archive"><div class="eyebrow">HISTORICAL NOTES</div><h2 class="scene-title">历史说明与阅读线索</h2>
-<h3>背景</h3><p>1989年春，北京及中国多个城市出现学生悼念、集会和公共讨论。运动的参与者并非立场完全一致，诉求涉及反腐败、新闻自由、政治改革、对话以及对公共事务的参与等不同议题。</p>
-<h3>发展</h3><p>随着事态发展，学生绝食、社会各界声援与政府内部讨论交织在一起。五月下旬北京局势持续紧张。六月初，军队进入北京市区并发生严重流血冲突。事件的伤亡规模、具体经过及责任问题，长期受到信息限制，也仍是历史研究与公共讨论的重要议题。</p>
-<h3>如何继续了解</h3><p>建议交叉阅读当事人口述、学术研究、当年新闻档案、公开文件与不同立场的回忆材料。区分亲历记忆、 contemporaneous reporting（同期报道）、后来研究与未经证实的传闻；遇到具体数字或细节时，留意来源、统计口径与证据链。</p>
-<h3>关于本作</h3><p>本作中的校园、人物、信件和对话均为文学虚构，不应被当作真实档案或某位历史人物的原话。它希望呈现的是普通人在复杂局势中的观察、判断与相互关怀。</p>
-<button class="button secondary" onclick="hideArchive()">返回</button></section>
+*{box-sizing:border-box}body{margin:0;background:#101216;color:#eee;font:15px system-ui,-apple-system,"PingFang SC",sans-serif}main{max-width:900px;margin:auto;padding:16px}h1{font-size:clamp(25px,5vw,38px);margin:8px 0}p{color:#b8b8b8;line-height:1.65}.tag{color:#d9c39b;font-size:12px;letter-spacing:.16em}.panel{background:#1a1d23;border:1px solid #353a43;border-radius:10px;padding:16px;margin:12px 0}canvas{width:100%;display:block;background:#252a2b;border:1px solid #555;border-radius:8px;touch-action:none}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.stat{color:#d9c39b;font-size:13px}.btn{background:#d9c39b;color:#161616;border:0;border-radius:7px;padding:11px 16px;font-weight:700;font-size:14px}.btn.alt{background:#343943;color:#eee}.hidden{display:none!important}#controls{display:grid;grid-template-columns:repeat(3,54px);gap:6px;justify-content:center;margin:12px auto}#controls button{height:48px;border:1px solid #555;border-radius:8px;background:#292e36;color:white;font-size:20px;touch-action:none}#controls button[data-dir="up"]{grid-column:2}#controls button[data-dir="left"]{grid-column:1;grid-row:2}#controls button[data-dir="down"]{grid-column:2;grid-row:2}#controls button[data-dir="right"]{grid-column:3;grid-row:2}.hint{font-size:12px;color:#999}.overlay{position:absolute;inset:0;background:#101216eF;display:grid;place-items:center;text-align:center;padding:24px}.stage{position:relative}.overlay .panel{max-width:520px}.meter{height:6px;background:#343943;border-radius:5px;overflow:hidden;margin:8px 0}.meter span{display:block;height:100%;width:0;background:#d9c39b}
+</style></head><body><main>
+<div class="tag">A SMALL INTERACTIVE EXPERIENCE · 1989</div><h1>1989：六月之前</h1>
+<p>这次不再是文字选择，而是一段俯视角 2D 行动体验。你将亲自操控一名虚构学生，在校园与广场之间行动：寻找同伴、递送饮水、传递消息，并照看身边的人。</p>
+<div class="panel row"><div><strong>任务：把物资送到三位同学身边，再前往校门集合点。</strong><div class="hint">方向键 / WASD 移动；靠近人物后按 E 或「互动」。手机可使用屏幕方向键。</div></div><div class="stat" id="status">准备开始</div></div>
+<div class="stage"><canvas id="game" width="800" height="520" aria-label="俯视角校园行动游戏"></canvas><div id="cover" class="overlay"><div class="panel"><div class="tag">1989 · SPRING</div><h2 id="coverTitle">走进那个春天</h2><p id="coverText">这是基于历史背景的虚构场景。人物与地图均为创作，不是对真实事件现场的复原。游戏不包含战斗，重点是行动、互助与选择。</p><button class="btn" id="start">开始行动</button></div></div></div>
+<div class="row"><div class="stat" id="objective">已帮助：0 / 3</div><div class="stat" id="near">附近：暂无</div><button class="btn alt" id="interact">互动 / E</button></div>
+<div id="controls"><button data-dir="up">↑</button><button data-dir="left">←</button><button data-dir="down">↓</button><button data-dir="right">→</button></div>
+<div class="panel"><div class="row"><strong>行动进度</strong><span class="hint" id="progressText">尚未开始</span></div><div class="meter"><span id="progress"></span></div><p class="hint">提示：靠近头顶带有圆点标记的同学，按互动键即可递送物资。完成三次互助后，前往地图右上方的集合点。</p></div>
+<p class="hint">历史说明：1989年春，北京及其他城市出现学生悼念、集会与公共讨论，参与者诉求多元。此作品只借用时代背景进行虚构创作，不将虚构人物、地图或任务当作史实记录。</p>
 </main>
 <script>
-const scenes=[
-{date:"1989年4月 · 校园",title:"一张悼念的纸",story:"校园里贴出了悼念胡耀邦的消息。公告栏前聚着一些同学，有人谈起改革，有人沉默，也有人只是站在人群边缘。\n\n室友把一张写着问题的纸递给你：我们能不能认真谈谈公共生活？",choices:[["留下来倾听不同意见","listen"],["把大家关心的问题整理下来","record"],["先回宿舍，弄清楚消息来源","verify"]]},
-{date:"1989年4月 · 城市",title:"广场上的声音",story:"你和同学来到广场。人群里有横幅、演讲，也有争论。有人希望与政府对话，有人强调新闻自由，有人担心局势失控。\n\n你意识到，身处同一场公共事件的人，未必拥有同一种期待。",choices:[["与不同观点的人交谈","listen"],["记录现场不同的诉求","record"],["不急于下结论，继续观察","verify"]]},
-{date:"1989年5月 · 分歧",title:"绝食与抉择",story:"绝食行动引起广泛关注。校园里关于是否继续、如何对话、怎样避免冲突的讨论越来越激烈。有人认为必须坚持，有人担忧同学的身体，也有人对下一步感到茫然。\n\n朋友问你：如果大家都相信自己是对的，还能怎么交流？",choices:[["先关心绝食同学的身体状况","care"],["组织一次认真听取各方意见的讨论","listen"],["把不同方案和风险写下来","record"]]},
-{date:"1989年5月 · 家书",title:"远方的担心",story:"家里寄来一封信。信里没有宏大的道理，只有反复叮嘱你照顾好自己。街头有市民声援，也有人担忧生活秩序和冲突。\n\n你开始理解，公共事件从来不只发生在广场，也发生在每个家庭的等待里。",choices:[["给家里回信，告诉他们自己的情况","care"],["继续听市民讲述各自的担忧","listen"],["把见闻写成日记，保留细节","record"]]},
-{date:"1989年6月初 · 北京",title:"消息与沉默",story:"局势急剧变化，消息纷杂而难以核实。有人寻找朋友，有人试图回家，有人不知道该相信什么。恐惧和不安在城市里蔓延。\n\n此刻，你能做的事情有限：照看身边的人，谨慎辨别信息，记住自己亲眼所见与尚未证实的传言之间的区别。",choices:[["先确认朋友是否平安","care"],["核对消息来源，不传播未经证实的内容","verify"],["写下亲历和无法确认的部分","record"]]},
-{date:"多年以后 · 回望",title:"未完成的六月",story:"多年过去，你已经离开那所校园。关于那个春天的记忆，在不同人的讲述里有不同的侧面。有人记得理想，有人记得争论，有人记得失去，也有人只记得那段日子里彼此照看的普通人。\n\n你保存下来的，不是一份完整答案，而是一种继续追问的责任。",choices:[["带着问题继续阅读与求证","verify"],["把记忆讲给愿意倾听的人","record"],["记住具体的人，而不只记住符号","care"]]}
-];
-let index=0,values=[];
-function start(){document.getElementById("intro").classList.add("hidden");document.getElementById("archive").classList.add("hidden");document.getElementById("game").classList.remove("hidden");index=0;values=[];render()}
-function render(){const s=scenes[index];document.getElementById("chapterLabel").textContent="第"+["一","二","三","四","五","六"][index]+"章";document.getElementById("count").textContent=(index+1)+" / 6";document.getElementById("bar").style.width=((index+1)/6*100)+"%";document.getElementById("date").textContent=s.date;document.getElementById("title").textContent=s.title;document.getElementById("story").textContent=s.story;const c=document.getElementById("choices");c.innerHTML="";s.choices.forEach(([label,key])=>{const b=document.createElement("button");b.className="choice";b.textContent=label;b.onclick=()=>choose(key);c.appendChild(b)})}
-function choose(key){values.push(key);index++;if(index<scenes.length)render();else finish()}
-function finish(){document.getElementById("game").classList.add("hidden");document.getElementById("ending").classList.remove("hidden");const tally=k=>values.filter(x=>x===k).length;let t="你一路倾听、观察，也在不确定中作出选择。";if(tally("listen")>=2)t="你选择倾听不同声音。你知道公共生活不是让所有人说出同一句话，而是让彼此不同的人仍有机会交谈。";else if(tally("care")>=2)t="你一次次把注意力放回具体的人。宏大的历史由普通人经历，照看身边的人并不渺小。";else if(tally("verify")>=2)t="你不断核对信息、辨别传言。面对复杂历史，承认不知道什么，与坚持追问同样重要。";else if(tally("record")>=2)t="你选择记录。细节、分歧与个人记忆值得被保存，也值得被后来者认真核实。";document.getElementById("endingText").textContent=t+"\n\n真实历史并不会因为游戏里的选择而改变。你所能改变的，是自己如何理解证据、尊重他人的记忆，并继续提出问题。"}
-function restart(){document.getElementById("ending").classList.add("hidden");start()}
-function showArchive(){document.getElementById("intro").classList.add("hidden");document.getElementById("game").classList.add("hidden");document.getElementById("ending").classList.add("hidden");document.getElementById("archive").classList.remove("hidden")}
-function hideArchive(){document.getElementById("archive").classList.add("hidden");if(index>0&&index<scenes.length)document.getElementById("game").classList.remove("hidden");else document.getElementById("intro").classList.remove("hidden")}
+const c=document.getElementById('game'),ctx=c.getContext('2d'),cover=document.getElementById('cover');
+const world={w:800,h:520};let running=false,done=0,player={x:90,y:430,r:13,s:3.1},keys={},near=null,frame=0;
+const friends=[{x:270,y:145,done:false,name:'同学小林',line:'他接过饮水，向你点头。'},{x:510,y:330,done:false,name:'同学阿敏',line:'她把物资分给身边的人。'},{x:365,y:420,done:false,name:'同学老周',line:'他终于等到了需要的帮助。'}];
+const blocks=[{x:0,y:0,w:800,h:28},{x:0,y:492,w:800,h:28},{x:0,y:0,w:28,h:520},{x:772,y:0,w:28,h:520},{x:180,y:80,w:170,h:32},{x:465,y:95,w:190,h:32},{x:160,y:250,w:100,h:90},{x:555,y:235,w:90,h:75},{x:330,y:285,w:120,h:30}];
+const gate={x:700,y:80,r:28};
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function draw(){ctx.clearRect(0,0,800,520);ctx.fillStyle='#343b38';ctx.fillRect(28,28,744,464);
+// paved plaza
+ctx.fillStyle='#454b49';ctx.fillRect(48,48,704,424);
+ctx.strokeStyle='#555d59';ctx.lineWidth=1;for(let x=50;x<770;x+=40){ctx.beginPath();ctx.moveTo(x,30);ctx.lineTo(x,490);ctx.stroke()}for(let y=50;y<500;y+=40){ctx.beginPath();ctx.moveTo(30,y);ctx.lineTo(770,y);ctx.stroke()}
+ctx.fillStyle='#52604f';ctx.fillRect(48,45,110,52);ctx.fillRect(650,390,100,80);ctx.fillStyle='#7c8b73';ctx.fillText('树荫',82,76);ctx.fillText('花坛',685,430);
+ctx.fillStyle='#666c70';blocks.slice(4).forEach(b=>{ctx.fillRect(b.x,b.y,b.w,b.h);ctx.fillStyle='#8b8e89';ctx.fillRect(b.x+5,b.y+5,b.w-10,5);ctx.fillStyle='#666c70'});
+ctx.fillStyle='#d8c39b';ctx.beginPath();ctx.arc(gate.x,gate.y,gate.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#222';ctx.textAlign='center';ctx.fillText('集合点',gate.x,gate.y+4);ctx.textAlign='left';
+friends.forEach(f=>{ctx.fillStyle=f.done?'#748c76':'#d5a86c';ctx.beginPath();ctx.arc(f.x,f.y,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#16191c';ctx.beginPath();ctx.arc(f.x,f.y-3,4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#eee';ctx.font='12px sans-serif';ctx.fillText(f.done?'已帮助':f.name,f.x-25,f.y-20);if(!f.done){ctx.strokeStyle='#e4cf9f';ctx.beginPath();ctx.arc(f.x,f.y,19+Math.sin(frame/12)*2,0,Math.PI*2);ctx.stroke()}});
+ctx.fillStyle='#d9e5ee';ctx.beginPath();ctx.arc(player.x,player.y,player.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#263744';ctx.beginPath();ctx.arc(player.x,player.y-3,4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='12px sans-serif';ctx.fillText('你',player.x-4,player.y+27);
+}
+function collides(x,y){return blocks.some(b=>x+player.r>b.x&&x-player.r<b.x+b.w&&y+player.r>b.y&&y-player.r<b.y+b.h)}
+function tick(){if(!running)return;frame++;let dx=0,dy=0;if(keys.ArrowUp||keys.w)dy--;if(keys.ArrowDown||keys.s)dy++;if(keys.ArrowLeft||keys.a)dx--;if(keys.ArrowRight||keys.d)dx++;if(dx&&dy){dx*=.707;dy*=.707}let nx=player.x+dx*player.s,ny=player.y+dy*player.s;if(!collides(nx,player.y))player.x=nx;if(!collides(player.x,ny))player.y=ny;player.x=Math.max(45,Math.min(755,player.x));player.y=Math.max(45,Math.min(475,player.y));
+near=friends.filter(f=>!f.done&&dist(player,f)<42).sort((a,b)=>dist(player,a)-dist(player,b))[0]||null;document.getElementById('near').textContent='附近：'+(near?near.name:dist(player,gate)<55&&done===3?'集合点':'暂无');draw();requestAnimationFrame(tick)}
+function interact(){if(!running)return;if(near){near.done=true;done++;document.getElementById('objective').textContent='已帮助：'+done+' / 3';document.getElementById('progress').style.width=(done/3*100)+'%';document.getElementById('status').textContent=near.line;near=null;if(done===3)document.getElementById('progressText').textContent='物资已送达，前往右上方集合点';}else if(done===3&&dist(player,gate)<55){running=false;cover.classList.remove('hidden');document.getElementById('coverTitle').textContent='你完成了这段行动';document.getElementById('coverText').textContent='你没有改变历史进程，但你帮助了身边的人。历史由无数具体的人经历；互助、记忆与求证，都值得被认真对待。';document.getElementById('start').textContent='再体验一次';}else{document.getElementById('status').textContent='再靠近一些，才能互动。'}}
+document.getElementById('start').onclick=()=>{player={x:90,y:430,r:13,s:3.1};done=0;friends.forEach(f=>f.done=false);document.getElementById('objective').textContent='已帮助：0 / 3';document.getElementById('progress').style.width='0%';document.getElementById('progressText').textContent='行动进行中';document.getElementById('status').textContent='寻找需要帮助的同学';cover.classList.add('hidden');running=true;tick()};
+document.getElementById('interact').onclick=interact;window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key.toLowerCase()==='e')interact()});window.addEventListener('keyup',e=>keys[e.key]=false);
+document.querySelectorAll('#controls button').forEach(b=>{const k={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'}[b.dataset.dir];b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});draw();
 </script></body></html>
